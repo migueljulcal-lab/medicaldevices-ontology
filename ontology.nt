@@ -1,0 +1,312 @@
+<http://www.example.org/medicaldevices> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
+<http://www.example.org/medicaldevices> <http://purl.org/dc/elements/1.1/title> "Medical Devices Ontology" .
+<http://www.example.org/medicaldevices> <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by/4.0/> .
+<http://www.example.org/medicaldevices> <http://purl.org/dc/terms/title> "Medical Devices Ontology" .
+<http://www.example.org/medicaldevices> <http://www.w3.org/2000/01/rdf-schema#comment> "\n        Ontology for representing medical devices, manufacturers, incidents, inspections and risks.\n    " .
+<http://www.example.org/medicaldevices> <http://www.w3.org/2000/01/rdf-schema#label> "Medical Devices Ontology" .
+<http://www.example.org/medicaldevices> <http://www.w3.org/2002/07/owl#versionInfo> "1.0" .
+# 
+# 
+# #################################################################
+# #
+# #    Annotation properties
+# #
+# #################################################################
+# 
+# 
+# http://purl.org/dc/elements/1.1/title
+<http://purl.org/dc/elements/1.1/title> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/license
+<http://purl.org/dc/terms/license> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/title
+<http://purl.org/dc/terms/title> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled
+<http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Object Properties
+# #
+# #################################################################
+# 
+# 
+# http://www.example.org/medicaldeviceshasCorrectiveAction
+<http://www.example.org/medicaldeviceshasCorrectiveAction> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.example.org/medicaldeviceshasCorrectiveAction> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#topObjectProperty> .
+<http://www.example.org/medicaldeviceshasCorrectiveAction> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.example.org/medicaldevicesCorrectiveAction> .
+<http://www.example.org/medicaldeviceshasCorrectiveAction> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.example.org/medicaldevicesIncident> .
+<http://www.example.org/medicaldeviceshasCorrectiveAction> <http://www.w3.org/2000/01/rdf-schema#comment> "rdfs:label → \"hasCorrectiveAction\"\nrdfs:comment → \"Relates a corrective action to an incident\"" .
+# 
+# http://www.example.org/medicaldeviceshasManufacturer
+<http://www.example.org/medicaldeviceshasManufacturer> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.example.org/medicaldeviceshasManufacturer> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#topObjectProperty> .
+<http://www.example.org/medicaldeviceshasManufacturer> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.example.org/medicaldevicesDevice> .
+<http://www.example.org/medicaldeviceshasManufacturer> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.example.org/medicaldevicesManufacturer> .
+<http://www.example.org/medicaldeviceshasManufacturer> <http://www.w3.org/2000/01/rdf-schema#comment> "rdfs:label → \"hasManufacturer\"\nrdfs:comment → \"Relates a device to its manufacturer\"" .
+# 
+# http://www.example.org/medicaldeviceshasRisk
+<http://www.example.org/medicaldeviceshasRisk> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.example.org/medicaldeviceshasRisk> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#topObjectProperty> .
+<http://www.example.org/medicaldeviceshasRisk> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.example.org/medicaldevicesDevice> .
+<http://www.example.org/medicaldeviceshasRisk> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.example.org/medicaldevicesRisk> .
+<http://www.example.org/medicaldeviceshasRisk> <http://www.w3.org/2000/01/rdf-schema#comment> "rdfs:label → \"hasRisk\"\nrdfs:comment → \"Relates a device to its associated risk\"" .
+# 
+# http://www.example.org/medicaldevicesrelatesToDevice
+<http://www.example.org/medicaldevicesrelatesToDevice> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.example.org/medicaldevicesrelatesToDevice> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#topObjectProperty> .
+<http://www.example.org/medicaldevicesrelatesToDevice> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.example.org/medicaldevicesIncident> .
+<http://www.example.org/medicaldevicesrelatesToDevice> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.example.org/medicaldevicesDevice> .
+<http://www.example.org/medicaldevicesrelatesToDevice> <http://www.w3.org/2000/01/rdf-schema#comment> "rdfs:label → \"relatesToDevice\"\nrdfs:comment → \"Relates an incident to the device involved\"" .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Data properties
+# #
+# #################################################################
+# 
+# 
+# http://www.example.org/medicaldeviceshasCountry
+<http://www.example.org/medicaldeviceshasCountry> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.example.org/medicaldeviceshasCountry> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#topDataProperty> .
+<http://www.example.org/medicaldeviceshasCountry> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.example.org/medicaldevicesManufacturer> .
+<http://www.example.org/medicaldeviceshasCountry> <http://www.w3.org/2000/01/rdf-schema#comment> "rdfs:label → \"hasCountry\"\nrdfs:comment → \"Represents the country of a manufacturer\"" .
+# 
+# http://www.example.org/medicaldeviceshasDate
+<http://www.example.org/medicaldeviceshasDate> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.example.org/medicaldeviceshasDate> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#topDataProperty> .
+<http://www.example.org/medicaldeviceshasDate> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.example.org/medicaldevicesIncident> .
+<http://www.example.org/medicaldeviceshasDate> <http://www.w3.org/2000/01/rdf-schema#comment> "rdfs:label → \"hasDate\"\nrdfs:comment → \"Represents the date of an incident\"" .
+# 
+# http://www.example.org/medicaldeviceshasDescription
+<http://www.example.org/medicaldeviceshasDescription> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.example.org/medicaldeviceshasDescription> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#topDataProperty> .
+<http://www.example.org/medicaldeviceshasDescription> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.example.org/medicaldevicesRisk> .
+<http://www.example.org/medicaldeviceshasDescription> <http://www.w3.org/2000/01/rdf-schema#comment> "rdfs:label → \"hasDescription\"\nrdfs:comment → \"Represents the description of a risk\"" .
+# 
+# http://www.example.org/medicaldeviceshasName
+<http://www.example.org/medicaldeviceshasName> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.example.org/medicaldeviceshasName> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#topDataProperty> .
+<http://www.example.org/medicaldeviceshasName> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.example.org/medicaldevicesDevice> .
+<http://www.example.org/medicaldeviceshasName> <http://www.w3.org/2000/01/rdf-schema#comment> "rdfs:label → \"hasName\"\nrdfs:comment → \"Represents the name of an entity\"" .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Classes
+# #
+# #################################################################
+# 
+# 
+# http://www.example.org/medicaldevicesActiveDevice
+<http://www.example.org/medicaldevicesActiveDevice> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.example.org/medicaldevicesActiveDevice> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.example.org/medicaldevicesDevice> .
+# 
+# http://www.example.org/medicaldevicesAuthorization
+<http://www.example.org/medicaldevicesAuthorization> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://www.example.org/medicaldevicesCorrectiveAction
+<http://www.example.org/medicaldevicesCorrectiveAction> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://www.example.org/medicaldevicesCountry
+<http://www.example.org/medicaldevicesCountry> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://www.example.org/medicaldevicesDevice
+<http://www.example.org/medicaldevicesDevice> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.example.org/medicaldevicesDevice> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid1 .
+_:genid1 <http://www.w3.org/2002/07/owl#onClass> <http://www.example.org/medicaldevicesManufacturer> .
+_:genid1 <http://www.w3.org/2002/07/owl#minQualifiedCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid1 <http://www.w3.org/2002/07/owl#onProperty> <http://www.example.org/medicaldeviceshasManufacturer> .
+_:genid1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://www.example.org/medicaldevicesDevice> <http://www.w3.org/2000/01/rdf-schema#comment> "rdfs:label → \"Device\"\nrdfs:comment → \"Represents a medical device\"\nrdfs:sameAs → https://dbpedia.org/page/Medical_device" .
+# 
+# http://www.example.org/medicaldevicesDeviceType
+<http://www.example.org/medicaldevicesDeviceType> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://www.example.org/medicaldevicesHighRiskDevice
+<http://www.example.org/medicaldevicesHighRiskDevice> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.example.org/medicaldevicesHighRiskDevice> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.example.org/medicaldevicesDevice> .
+# 
+# http://www.example.org/medicaldevicesHospital
+<http://www.example.org/medicaldevicesHospital> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://www.example.org/medicaldevicesImplantableDevice
+<http://www.example.org/medicaldevicesImplantableDevice> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.example.org/medicaldevicesImplantableDevice> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.example.org/medicaldevicesDevice> .
+# 
+# http://www.example.org/medicaldevicesIncident
+<http://www.example.org/medicaldevicesIncident> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.example.org/medicaldevicesIncident> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid2 .
+_:genid2 <http://www.w3.org/2002/07/owl#onClass> <http://www.example.org/medicaldevicesDevice> .
+_:genid2 <http://www.w3.org/2002/07/owl#qualifiedCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid2 <http://www.w3.org/2002/07/owl#onProperty> <http://www.example.org/medicaldevicesrelatesToDevice> .
+_:genid2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+# 
+# http://www.example.org/medicaldevicesInspection
+<http://www.example.org/medicaldevicesInspection> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://www.example.org/medicaldevicesManufacturer
+<http://www.example.org/medicaldevicesManufacturer> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.example.org/medicaldevicesManufacturer> <http://www.w3.org/2000/01/rdf-schema#comment> "rdfs:label → \"Manufacturer\"\nrdfs:comment → \"Represents a manufacturer of medical devices\"\nrdfs:sameAs → https://dbpedia.org/page/Manufacturer" .
+# 
+# http://www.example.org/medicaldevicesPassiveDevice
+<http://www.example.org/medicaldevicesPassiveDevice> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.example.org/medicaldevicesPassiveDevice> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.example.org/medicaldevicesDevice> .
+# 
+# http://www.example.org/medicaldevicesPatient
+<http://www.example.org/medicaldevicesPatient> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://www.example.org/medicaldevicesRegulatoryAuthority
+<http://www.example.org/medicaldevicesRegulatoryAuthority> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://www.example.org/medicaldevicesReport
+<http://www.example.org/medicaldevicesReport> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://www.example.org/medicaldevicesRisk
+<http://www.example.org/medicaldevicesRisk> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.example.org/medicaldevicesRisk> <http://www.w3.org/2000/01/rdf-schema#comment> "rdfs:label → \"Risk\"\nrdfs:comment → \"Represents a risk associated with a medical device\"\nrdfs:sameAs → https://dbpedia.org/page/Risk" .
+# 
+# http://www.example.org/medicaldevicesRiskClass
+<http://www.example.org/medicaldevicesRiskClass> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.example.org/medicaldevicesRiskClass> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.example.org/medicaldevicesRisk> .
+# 
+# http://www.example.org/medicaldevicesSafetyNotice
+<http://www.example.org/medicaldevicesSafetyNotice> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://www.example.org/medicaldevicesSoftwareDevice
+<http://www.example.org/medicaldevicesSoftwareDevice> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.example.org/medicaldevicesSoftwareDevice> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.example.org/medicaldevicesDevice> .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Individuals
+# #
+# #################################################################
+# 
+# 
+# http://www.example.org/medicaldevicesDEV_001
+<http://www.example.org/medicaldevicesDEV_001> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://www.example.org/medicaldevicesDEV_001> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.example.org/medicaldevicesDevice> .
+<http://www.example.org/medicaldevicesDEV_001> <http://www.example.org/medicaldeviceshasManufacturer> <http://www.example.org/medicaldevicesMAN_001> .
+<http://www.example.org/medicaldevicesDEV_001> <http://www.example.org/medicaldeviceshasRisk> <http://www.example.org/medicaldevicesRSK_001> .
+<http://www.example.org/medicaldevicesDEV_001> <http://www.example.org/medicaldeviceshasName> "Heart Monitor" .
+# 
+# http://www.example.org/medicaldevicesFSCA_001
+<http://www.example.org/medicaldevicesFSCA_001> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://www.example.org/medicaldevicesFSCA_001> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.example.org/medicaldevicesCorrectiveAction> .
+<http://www.example.org/medicaldevicesFSCA_001> <http://www.example.org/medicaldeviceshasCorrectiveAction> <http://www.example.org/medicaldevicesINC_001> .
+# 
+# http://www.example.org/medicaldevicesINC_001
+<http://www.example.org/medicaldevicesINC_001> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://www.example.org/medicaldevicesINC_001> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.example.org/medicaldevicesIncident> .
+<http://www.example.org/medicaldevicesINC_001> <http://www.example.org/medicaldevicesrelatesToDevice> <http://www.example.org/medicaldevicesDEV_001> .
+<http://www.example.org/medicaldevicesINC_001> <http://www.example.org/medicaldeviceshasDate> "2025-01-01" .
+# 
+# http://www.example.org/medicaldevicesMAN_001
+<http://www.example.org/medicaldevicesMAN_001> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://www.example.org/medicaldevicesMAN_001> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.example.org/medicaldevicesManufacturer> .
+<http://www.example.org/medicaldevicesMAN_001> <http://www.example.org/medicaldeviceshasCountry> "Spain" .
+# 
+# http://www.example.org/medicaldevicesRSK_001
+<http://www.example.org/medicaldevicesRSK_001> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://www.example.org/medicaldevicesRSK_001> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.example.org/medicaldevicesRisk> .
+<http://www.example.org/medicaldevicesRSK_001> <http://www.example.org/medicaldeviceshasDescription> "Electrical failure risk" .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Rules
+# #
+# #################################################################
+# 
+# 
+<http://www.semanticweb.org/miguel/ontologies/2026/3/untitled-ontology-6/c> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2003/11/swrl#Variable> .
+<http://www.semanticweb.org/miguel/ontologies/2026/3/untitled-ontology-6/i> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2003/11/swrl#Variable> .
+<http://www.semanticweb.org/miguel/ontologies/2026/3/untitled-ontology-6/d> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2003/11/swrl#Variable> .
+<http://www.semanticweb.org/miguel/ontologies/2026/3/untitled-ontology-6/m> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2003/11/swrl#Variable> .
+_:genid10 <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:genid10 <http://www.w3.org/2000/01/rdf-schema#comment> "" .
+_:genid10 <http://www.w3.org/2000/01/rdf-schema#label> "Regla 1" .
+_:genid10 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2003/11/swrl#Imp> .
+_:genid10 <http://www.w3.org/2003/11/swrl#body> _:genid13 .
+_:genid13 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid11 .
+_:genid11 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid11 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:genid12 .
+_:genid12 <http://www.w3.org/2003/11/swrl#argument2> <http://www.semanticweb.org/miguel/ontologies/2026/3/untitled-ontology-6/m> .
+_:genid12 <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/miguel/ontologies/2026/3/untitled-ontology-6/d> .
+_:genid12 <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/medicaldeviceshasManufacturer> .
+_:genid12 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> .
+_:genid11 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2003/11/swrl#AtomList> .
+_:genid13 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:genid14 .
+_:genid14 <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/miguel/ontologies/2026/3/untitled-ontology-6/d> .
+_:genid14 <http://www.w3.org/2003/11/swrl#classPredicate> <http://www.example.org/medicaldevicesDevice> .
+_:genid14 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2003/11/swrl#ClassAtom> .
+_:genid13 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2003/11/swrl#AtomList> .
+_:genid10 <http://www.w3.org/2003/11/swrl#head> _:genid15 .
+_:genid15 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid15 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:genid16 .
+_:genid16 <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/miguel/ontologies/2026/3/untitled-ontology-6/m> .
+_:genid16 <http://www.w3.org/2003/11/swrl#classPredicate> <http://www.example.org/medicaldevicesManufacturer> .
+_:genid16 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2003/11/swrl#ClassAtom> .
+_:genid15 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2003/11/swrl#AtomList> .
+_:genid17 <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:genid17 <http://www.w3.org/2000/01/rdf-schema#comment> "" .
+_:genid17 <http://www.w3.org/2000/01/rdf-schema#label> "Regla 2" .
+_:genid17 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2003/11/swrl#Imp> .
+_:genid17 <http://www.w3.org/2003/11/swrl#body> _:genid20 .
+_:genid20 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid18 .
+_:genid18 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid18 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:genid19 .
+_:genid19 <http://www.w3.org/2003/11/swrl#argument2> <http://www.semanticweb.org/miguel/ontologies/2026/3/untitled-ontology-6/d> .
+_:genid19 <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/miguel/ontologies/2026/3/untitled-ontology-6/i> .
+_:genid19 <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/medicaldevicesrelatesToDevice> .
+_:genid19 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> .
+_:genid18 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2003/11/swrl#AtomList> .
+_:genid20 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:genid21 .
+_:genid21 <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/miguel/ontologies/2026/3/untitled-ontology-6/i> .
+_:genid21 <http://www.w3.org/2003/11/swrl#classPredicate> <http://www.example.org/medicaldevicesIncident> .
+_:genid21 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2003/11/swrl#ClassAtom> .
+_:genid20 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2003/11/swrl#AtomList> .
+_:genid17 <http://www.w3.org/2003/11/swrl#head> _:genid22 .
+_:genid22 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid22 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:genid23 .
+_:genid23 <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/miguel/ontologies/2026/3/untitled-ontology-6/d> .
+_:genid23 <http://www.w3.org/2003/11/swrl#classPredicate> <http://www.example.org/medicaldevicesDevice> .
+_:genid23 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2003/11/swrl#ClassAtom> .
+_:genid22 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2003/11/swrl#AtomList> .
+_:genid3 <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:genid3 <http://www.w3.org/2000/01/rdf-schema#comment> "" .
+_:genid3 <http://www.w3.org/2000/01/rdf-schema#label> "Regla 3" .
+_:genid3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2003/11/swrl#Imp> .
+_:genid3 <http://www.w3.org/2003/11/swrl#body> _:genid6 .
+_:genid6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid4 .
+_:genid4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:genid5 .
+_:genid5 <http://www.w3.org/2003/11/swrl#argument2> <http://www.semanticweb.org/miguel/ontologies/2026/3/untitled-ontology-6/i> .
+_:genid5 <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/miguel/ontologies/2026/3/untitled-ontology-6/c> .
+_:genid5 <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/medicaldeviceshasCorrectiveAction> .
+_:genid5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> .
+_:genid4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2003/11/swrl#AtomList> .
+_:genid6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:genid7 .
+_:genid7 <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/miguel/ontologies/2026/3/untitled-ontology-6/c> .
+_:genid7 <http://www.w3.org/2003/11/swrl#classPredicate> <http://www.example.org/medicaldevicesCorrectiveAction> .
+_:genid7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2003/11/swrl#ClassAtom> .
+_:genid6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2003/11/swrl#AtomList> .
+_:genid3 <http://www.w3.org/2003/11/swrl#head> _:genid8 .
+_:genid8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:genid9 .
+_:genid9 <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/miguel/ontologies/2026/3/untitled-ontology-6/i> .
+_:genid9 <http://www.w3.org/2003/11/swrl#classPredicate> <http://www.example.org/medicaldevicesIncident> .
+_:genid9 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2003/11/swrl#ClassAtom> .
+_:genid8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2003/11/swrl#AtomList> .
+# Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/

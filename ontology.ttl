@@ -1,0 +1,354 @@
+@prefix : <http://www.example.org/medicaldevices#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://www.example.org/medicaldevices#> .
+
+<http://www.example.org/medicaldevices> rdf:type owl:Ontology ;
+                                         <http://purl.org/dc/elements/1.1/title> "Medical Devices Ontology" ;
+                                         <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by/4.0/> ;
+                                         <http://purl.org/dc/terms/title> "Medical Devices Ontology" ;
+                                         rdfs:comment """
+        Ontology for representing medical devices, manufacturers, incidents, inspections and risks.
+    """ ;
+                                         rdfs:label "Medical Devices Ontology" ;
+                                         owl:versionInfo "1.0" .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://purl.org/dc/elements/1.1/title
+<http://purl.org/dc/elements/1.1/title> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/license
+<http://purl.org/dc/terms/license> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/title
+<http://purl.org/dc/terms/title> rdf:type owl:AnnotationProperty .
+
+
+###  http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled
+<http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> rdf:type owl:AnnotationProperty .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://www.example.org/medicaldeviceshasCorrectiveAction
+<http://www.example.org/medicaldeviceshasCorrectiveAction> rdf:type owl:ObjectProperty ;
+                                                           rdfs:subPropertyOf owl:topObjectProperty ;
+                                                           rdfs:domain <http://www.example.org/medicaldevicesCorrectiveAction> ;
+                                                           rdfs:range <http://www.example.org/medicaldevicesIncident> ;
+                                                           rdfs:comment """rdfs:label → \"hasCorrectiveAction\"
+rdfs:comment → \"Relates a corrective action to an incident\"""" .
+
+
+###  http://www.example.org/medicaldeviceshasManufacturer
+<http://www.example.org/medicaldeviceshasManufacturer> rdf:type owl:ObjectProperty ;
+                                                       rdfs:subPropertyOf owl:topObjectProperty ;
+                                                       rdfs:domain <http://www.example.org/medicaldevicesDevice> ;
+                                                       rdfs:range <http://www.example.org/medicaldevicesManufacturer> ;
+                                                       rdfs:comment """rdfs:label → \"hasManufacturer\"
+rdfs:comment → \"Relates a device to its manufacturer\"""" .
+
+
+###  http://www.example.org/medicaldeviceshasRisk
+<http://www.example.org/medicaldeviceshasRisk> rdf:type owl:ObjectProperty ;
+                                               rdfs:subPropertyOf owl:topObjectProperty ;
+                                               rdfs:domain <http://www.example.org/medicaldevicesDevice> ;
+                                               rdfs:range <http://www.example.org/medicaldevicesRisk> ;
+                                               rdfs:comment """rdfs:label → \"hasRisk\"
+rdfs:comment → \"Relates a device to its associated risk\"""" .
+
+
+###  http://www.example.org/medicaldevicesrelatesToDevice
+<http://www.example.org/medicaldevicesrelatesToDevice> rdf:type owl:ObjectProperty ;
+                                                       rdfs:subPropertyOf owl:topObjectProperty ;
+                                                       rdfs:domain <http://www.example.org/medicaldevicesIncident> ;
+                                                       rdfs:range <http://www.example.org/medicaldevicesDevice> ;
+                                                       rdfs:comment """rdfs:label → \"relatesToDevice\"
+rdfs:comment → \"Relates an incident to the device involved\"""" .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://www.example.org/medicaldeviceshasCountry
+<http://www.example.org/medicaldeviceshasCountry> rdf:type owl:DatatypeProperty ;
+                                                  rdfs:subPropertyOf owl:topDataProperty ;
+                                                  rdfs:domain <http://www.example.org/medicaldevicesManufacturer> ;
+                                                  rdfs:comment """rdfs:label → \"hasCountry\"
+rdfs:comment → \"Represents the country of a manufacturer\"""" .
+
+
+###  http://www.example.org/medicaldeviceshasDate
+<http://www.example.org/medicaldeviceshasDate> rdf:type owl:DatatypeProperty ;
+                                               rdfs:subPropertyOf owl:topDataProperty ;
+                                               rdfs:domain <http://www.example.org/medicaldevicesIncident> ;
+                                               rdfs:comment """rdfs:label → \"hasDate\"
+rdfs:comment → \"Represents the date of an incident\"""" .
+
+
+###  http://www.example.org/medicaldeviceshasDescription
+<http://www.example.org/medicaldeviceshasDescription> rdf:type owl:DatatypeProperty ;
+                                                      rdfs:subPropertyOf owl:topDataProperty ;
+                                                      rdfs:domain <http://www.example.org/medicaldevicesRisk> ;
+                                                      rdfs:comment """rdfs:label → \"hasDescription\"
+rdfs:comment → \"Represents the description of a risk\"""" .
+
+
+###  http://www.example.org/medicaldeviceshasName
+<http://www.example.org/medicaldeviceshasName> rdf:type owl:DatatypeProperty ;
+                                               rdfs:subPropertyOf owl:topDataProperty ;
+                                               rdfs:domain <http://www.example.org/medicaldevicesDevice> ;
+                                               rdfs:comment """rdfs:label → \"hasName\"
+rdfs:comment → \"Represents the name of an entity\"""" .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://www.example.org/medicaldevicesActiveDevice
+<http://www.example.org/medicaldevicesActiveDevice> rdf:type owl:Class ;
+                                                    rdfs:subClassOf <http://www.example.org/medicaldevicesDevice> .
+
+
+###  http://www.example.org/medicaldevicesAuthorization
+<http://www.example.org/medicaldevicesAuthorization> rdf:type owl:Class .
+
+
+###  http://www.example.org/medicaldevicesCorrectiveAction
+<http://www.example.org/medicaldevicesCorrectiveAction> rdf:type owl:Class .
+
+
+###  http://www.example.org/medicaldevicesCountry
+<http://www.example.org/medicaldevicesCountry> rdf:type owl:Class .
+
+
+###  http://www.example.org/medicaldevicesDevice
+<http://www.example.org/medicaldevicesDevice> rdf:type owl:Class ;
+                                              rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                                                owl:onProperty <http://www.example.org/medicaldeviceshasManufacturer> ;
+                                                                owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                                                owl:onClass <http://www.example.org/medicaldevicesManufacturer>
+                                                              ] ;
+                                              rdfs:comment """rdfs:label → \"Device\"
+rdfs:comment → \"Represents a medical device\"
+rdfs:sameAs → https://dbpedia.org/page/Medical_device""" .
+
+
+###  http://www.example.org/medicaldevicesDeviceType
+<http://www.example.org/medicaldevicesDeviceType> rdf:type owl:Class .
+
+
+###  http://www.example.org/medicaldevicesHighRiskDevice
+<http://www.example.org/medicaldevicesHighRiskDevice> rdf:type owl:Class ;
+                                                      rdfs:subClassOf <http://www.example.org/medicaldevicesDevice> .
+
+
+###  http://www.example.org/medicaldevicesHospital
+<http://www.example.org/medicaldevicesHospital> rdf:type owl:Class .
+
+
+###  http://www.example.org/medicaldevicesImplantableDevice
+<http://www.example.org/medicaldevicesImplantableDevice> rdf:type owl:Class ;
+                                                         rdfs:subClassOf <http://www.example.org/medicaldevicesDevice> .
+
+
+###  http://www.example.org/medicaldevicesIncident
+<http://www.example.org/medicaldevicesIncident> rdf:type owl:Class ;
+                                                rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                                                  owl:onProperty <http://www.example.org/medicaldevicesrelatesToDevice> ;
+                                                                  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                                                  owl:onClass <http://www.example.org/medicaldevicesDevice>
+                                                                ] .
+
+
+###  http://www.example.org/medicaldevicesInspection
+<http://www.example.org/medicaldevicesInspection> rdf:type owl:Class .
+
+
+###  http://www.example.org/medicaldevicesManufacturer
+<http://www.example.org/medicaldevicesManufacturer> rdf:type owl:Class ;
+                                                    rdfs:comment """rdfs:label → \"Manufacturer\"
+rdfs:comment → \"Represents a manufacturer of medical devices\"
+rdfs:sameAs → https://dbpedia.org/page/Manufacturer""" .
+
+
+###  http://www.example.org/medicaldevicesPassiveDevice
+<http://www.example.org/medicaldevicesPassiveDevice> rdf:type owl:Class ;
+                                                     rdfs:subClassOf <http://www.example.org/medicaldevicesDevice> .
+
+
+###  http://www.example.org/medicaldevicesPatient
+<http://www.example.org/medicaldevicesPatient> rdf:type owl:Class .
+
+
+###  http://www.example.org/medicaldevicesRegulatoryAuthority
+<http://www.example.org/medicaldevicesRegulatoryAuthority> rdf:type owl:Class .
+
+
+###  http://www.example.org/medicaldevicesReport
+<http://www.example.org/medicaldevicesReport> rdf:type owl:Class .
+
+
+###  http://www.example.org/medicaldevicesRisk
+<http://www.example.org/medicaldevicesRisk> rdf:type owl:Class ;
+                                            rdfs:comment """rdfs:label → \"Risk\"
+rdfs:comment → \"Represents a risk associated with a medical device\"
+rdfs:sameAs → https://dbpedia.org/page/Risk""" .
+
+
+###  http://www.example.org/medicaldevicesRiskClass
+<http://www.example.org/medicaldevicesRiskClass> rdf:type owl:Class ;
+                                                 rdfs:subClassOf <http://www.example.org/medicaldevicesRisk> .
+
+
+###  http://www.example.org/medicaldevicesSafetyNotice
+<http://www.example.org/medicaldevicesSafetyNotice> rdf:type owl:Class .
+
+
+###  http://www.example.org/medicaldevicesSoftwareDevice
+<http://www.example.org/medicaldevicesSoftwareDevice> rdf:type owl:Class ;
+                                                      rdfs:subClassOf <http://www.example.org/medicaldevicesDevice> .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://www.example.org/medicaldevicesDEV_001
+<http://www.example.org/medicaldevicesDEV_001> rdf:type owl:NamedIndividual ,
+                                                        <http://www.example.org/medicaldevicesDevice> ;
+                                               <http://www.example.org/medicaldeviceshasManufacturer> <http://www.example.org/medicaldevicesMAN_001> ;
+                                               <http://www.example.org/medicaldeviceshasRisk> <http://www.example.org/medicaldevicesRSK_001> ;
+                                               <http://www.example.org/medicaldeviceshasName> "Heart Monitor" .
+
+
+###  http://www.example.org/medicaldevicesFSCA_001
+<http://www.example.org/medicaldevicesFSCA_001> rdf:type owl:NamedIndividual ,
+                                                         <http://www.example.org/medicaldevicesCorrectiveAction> ;
+                                                <http://www.example.org/medicaldeviceshasCorrectiveAction> <http://www.example.org/medicaldevicesINC_001> .
+
+
+###  http://www.example.org/medicaldevicesINC_001
+<http://www.example.org/medicaldevicesINC_001> rdf:type owl:NamedIndividual ,
+                                                        <http://www.example.org/medicaldevicesIncident> ;
+                                               <http://www.example.org/medicaldevicesrelatesToDevice> <http://www.example.org/medicaldevicesDEV_001> ;
+                                               <http://www.example.org/medicaldeviceshasDate> "2025-01-01" .
+
+
+###  http://www.example.org/medicaldevicesMAN_001
+<http://www.example.org/medicaldevicesMAN_001> rdf:type owl:NamedIndividual ,
+                                                        <http://www.example.org/medicaldevicesManufacturer> ;
+                                               <http://www.example.org/medicaldeviceshasCountry> "Spain" .
+
+
+###  http://www.example.org/medicaldevicesRSK_001
+<http://www.example.org/medicaldevicesRSK_001> rdf:type owl:NamedIndividual ,
+                                                        <http://www.example.org/medicaldevicesRisk> ;
+                                               <http://www.example.org/medicaldeviceshasDescription> "Electrical failure risk" .
+
+
+#################################################################
+#    Rules
+#################################################################
+
+<http://www.semanticweb.org/miguel/ontologies/2026/3/untitled-ontology-6/c> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+<http://www.semanticweb.org/miguel/ontologies/2026/3/untitled-ontology-6/i> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+<http://www.semanticweb.org/miguel/ontologies/2026/3/untitled-ontology-6/d> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+<http://www.semanticweb.org/miguel/ontologies/2026/3/untitled-ontology-6/m> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+[ <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> "true"^^xsd:boolean ;
+   rdfs:comment "" ;
+   rdfs:label "Regla 1" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> <http://www.example.org/medicaldevicesDevice> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/miguel/ontologies/2026/3/untitled-ontology-6/d>
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/medicaldeviceshasManufacturer> ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/miguel/ontologies/2026/3/untitled-ontology-6/d> ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument2> <http://www.semanticweb.org/miguel/ontologies/2026/3/untitled-ontology-6/m>
+                                                                ] ;
+                                                      rdf:rest rdf:nil
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> <http://www.example.org/medicaldevicesManufacturer> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/miguel/ontologies/2026/3/untitled-ontology-6/m>
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+[ <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> "true"^^xsd:boolean ;
+   rdfs:comment "" ;
+   rdfs:label "Regla 2" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> <http://www.example.org/medicaldevicesIncident> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/miguel/ontologies/2026/3/untitled-ontology-6/i>
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/medicaldevicesrelatesToDevice> ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/miguel/ontologies/2026/3/untitled-ontology-6/i> ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument2> <http://www.semanticweb.org/miguel/ontologies/2026/3/untitled-ontology-6/d>
+                                                                ] ;
+                                                      rdf:rest rdf:nil
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> <http://www.example.org/medicaldevicesDevice> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/miguel/ontologies/2026/3/untitled-ontology-6/d>
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+[ <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> "true"^^xsd:boolean ;
+   rdfs:comment "" ;
+   rdfs:label "Regla 3" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> <http://www.example.org/medicaldevicesCorrectiveAction> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/miguel/ontologies/2026/3/untitled-ontology-6/c>
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#propertyPredicate> <http://www.example.org/medicaldeviceshasCorrectiveAction> ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/miguel/ontologies/2026/3/untitled-ontology-6/c> ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument2> <http://www.semanticweb.org/miguel/ontologies/2026/3/untitled-ontology-6/i>
+                                                                ] ;
+                                                      rdf:rest rdf:nil
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> <http://www.example.org/medicaldevicesIncident> ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/miguel/ontologies/2026/3/untitled-ontology-6/i>
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+###  Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/
